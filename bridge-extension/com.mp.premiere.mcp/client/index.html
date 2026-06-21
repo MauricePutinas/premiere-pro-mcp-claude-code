@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Premiere MCP Bridge</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span id="dot" class="dot down"></span>
+        <span class="title">Premiere MCP Bridge</span>
+      </div>
+      <div class="status" id="status">Idle</div>
+    </header>
+
+    <section class="controls">
+      <label for="port">Port</label>
+      <input id="port" type="number" min="1024" max="65535" value="3030" />
+      <button id="startBtn" class="btn primary">Start</button>
+      <button id="stopBtn" class="btn">Stop</button>
+      <button id="testBtn" class="btn ghost">Self-test</button>
+    </section>
+
+    <section class="hint">
+      Keep this panel open while Claude controls Premiere. Closing it stops the bridge.
+    </section>
+
+    <section class="log-wrap">
+      <div id="log" class="log"></div>
+    </section>
+
+    <!-- Adobe-injected globals are available because Node is enabled in the manifest -->
+    <script src="./CSInterface.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>

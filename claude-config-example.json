@@ -1,0 +1,15 @@
+{
+  "//": "Premiere Pro MCP server - copy the 'premiere' entry into your Claude config.",
+  "//_claude_desktop": "Claude Desktop (app): %APPDATA%\\Claude\\claude_desktop_config.json",
+  "//_claude_code": "Claude Code (CLI): run `claude mcp add` or add to your project .mcp.json",
+  "//_path": "Replace the path below with where you cloned + built this repo (the compiled dist/index.js).",
+  "mcpServers": {
+    "premiere": {
+      "command": "node",
+      "args": ["C:\\path\\to\\Premiere-MCP\\dist\\index.js"],
+      "env": {
+        "PREMIERE_MCP_BRIDGE_PORT": "3030"
+      }
+    }
+  }
+}

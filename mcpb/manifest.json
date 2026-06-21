@@ -1,0 +1,74 @@
+{
+  "manifest_version": "0.3",
+  "name": "premiere-mcp",
+  "display_name": "Premiere Pro MCP",
+  "version": "1.1.0",
+  "description": "Steuere und automatisiere Adobe Premiere Pro 2025: Projekte, Medien, Sequenzen, Titel, Export und vollautomatische cinematische Intros.",
+  "long_description": "Macht Claude zum Operator für Adobe Premiere Pro 2025. Hybrid aus CEP-Bridge-Panel (ExtendScript/QE DOM), Datei-/Registry-Zugriff, Prozesssteuerung und UI-Automation. Enthält eine Auto-Edit-Engine: ganze Videos aus einem JSON-Edit-Spec bauen und cinematische Intros (Logo + Titel + Musik + Export) vollautomatisch erzeugen. Nach der Installation einmal 'premiere_install_bridge_panel' aufrufen, Premiere neu starten und das Panel öffnen (Fenster > Erweiterungen > Premiere MCP Bridge).",
+  "author": { "name": "Maurice Putinas" },
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {
+        "PREMIERE_MCP_BRIDGE_PORT": "${user_config.bridge_port}",
+        "PREMIERE_MCP_ALLOWED_ROOTS": "${user_config.allowed_roots}"
+      }
+    }
+  },
+  "user_config": {
+    "bridge_port": {
+      "type": "string",
+      "title": "Bridge-Port",
+      "description": "Port des Premiere-Bridge-Panels (muss mit dem Panel übereinstimmen, Standard 3030).",
+      "default": "3030",
+      "required": false
+    },
+    "allowed_roots": {
+      "type": "string",
+      "title": "Erlaubte Schreib-/Export-Ordner",
+      "description": "Semikolon-getrennte Ordner, in die geschrieben/exportiert werden darf. Alles außerhalb wird blockiert.",
+      "default": "${HOME}\\Documents;${HOME}\\Videos;${HOME}\\Desktop",
+      "required": false
+    }
+  },
+  "tools": [
+    { "name": "premiere_status", "description": "Prüfen, ob Premiere läuft und das Bridge-Panel verbunden ist." },
+    { "name": "premiere_install_bridge_panel", "description": "Bridge-Panel in Premiere installieren (einmalig)." },
+    { "name": "premiere_launch", "description": "Premiere starten, optional mit Projekt." },
+    { "name": "premiere_get_project_info", "description": "Projekt-Metadaten lesen." },
+    { "name": "premiere_open_project", "description": "Projekt öffnen." },
+    { "name": "premiere_new_project", "description": "Neues Projekt anlegen." },
+    { "name": "premiere_save_project", "description": "Projekt speichern." },
+    { "name": "premiere_import_files", "description": "Medien importieren." },
+    { "name": "premiere_list_project_items", "description": "Projekt-Inhalte auflisten." },
+    { "name": "premiere_new_sequence", "description": "Sequenz erstellen (ohne Dialog)." },
+    { "name": "premiere_list_sequences", "description": "Sequenzen auflisten." },
+    { "name": "premiere_get_sequence_tracks", "description": "Spuren und Clips einer Sequenz lesen." },
+    { "name": "premiere_place_clip", "description": "Clip auf die Timeline legen." },
+    { "name": "premiere_add_title", "description": "Animierten Titel (MOGRT) mit Text hinzufügen." },
+    { "name": "premiere_add_audio", "description": "Musik/Audio platzieren." },
+    { "name": "premiere_add_transition", "description": "Übergang hinzufügen (QE)." },
+    { "name": "premiere_add_effect", "description": "Video-Effekt hinzufügen (QE)." },
+    { "name": "premiere_build_video", "description": "Ganzes Video aus einem JSON-Edit-Spec bauen + rendern." },
+    { "name": "premiere_create_intro", "description": "Cinematisches Intro vollautomatisch erstellen + rendern." },
+    { "name": "premiere_list_export_presets", "description": "Export-Presets (.epr) auflisten." },
+    { "name": "premiere_export_sequence", "description": "Sequenz direkt rendern (ohne AME)." },
+    { "name": "premiere_list_recent_projects", "description": "Zuletzt verwendete Projekte." },
+    { "name": "premiere_inspect_project_file", "description": ".prproj offline inspizieren." },
+    { "name": "premiere_screenshot", "description": "Screenshot von Premiere." },
+    { "name": "premiere_run_extendscript", "description": "Beliebiges ExtendScript (abgesichert)." },
+    { "name": "premiere_generate_report", "description": "Gesamtzustand als Report." },
+    { "name": "premiere_bridge_selftest", "description": "Bridge-Selbsttest." }
+  ],
+  "keywords": ["premiere", "adobe", "video", "editing", "automation", "cinematic", "intro"],
+  "license": "MIT",
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": ["win32"],
+    "runtimes": { "node": ">=18.0.0" }
+  }
+}

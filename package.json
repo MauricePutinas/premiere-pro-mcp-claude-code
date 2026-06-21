@@ -1,0 +1,41 @@
+{
+  "name": "premiere-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Model Context Protocol server that lets Claude operate Adobe Premiere Pro 2025 like an experienced user (CEP/ExtendScript bridge + file/registry + lifecycle + UI-automation fallback).",
+  "type": "module",
+  "author": "Maurice Putinas",
+  "license": "MIT",
+  "bin": {
+    "premiere-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "bridge-extension",
+    "scripts"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsc -p tsconfig.json && node dist/index.js",
+    "test": "node --test test/",
+    "test:server": "node test/test-server.mjs",
+    "mock-bridge": "node test/mock-bridge.mjs",
+    "install-extension": "powershell -ExecutionPolicy Bypass -File scripts/install.ps1",
+    "uninstall-extension": "powershell -ExecutionPolicy Bypass -File scripts/uninstall.ps1",
+    "build:mcpb": "powershell -ExecutionPolicy Bypass -File scripts/build-mcpb.ps1",
+    "inspector": "npx @modelcontextprotocol/inspector node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

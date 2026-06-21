@@ -1,0 +1,27 @@
+# dependencies & build output
+node_modules/
+dist/
+build/
+out/
+remotion-intro/node_modules/
+remotion-intro/out/
+
+# packaged extension (publish via GitHub Releases, not in git)
+*.mcpb
+*.zip
+
+# generated overlay loops (reproducible via the Remotion OverlayLoops compositions)
+assets/overlays/*.mp4
+
+# logs & backups
+*.log
+logs/
+*.bak-*
+
+# personal one-off demo runners (kept local)
+test/make-intro.mjs
+test/make-beatcut.mjs
+
+# os
+.DS_Store
+Thumbs.db

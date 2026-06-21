@@ -1,0 +1,23 @@
+{
+  "name": "premiere-mcp-remotion-intro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Parameterized cinematic brand-intro renderer (neon broadcast style) driven by the Premiere MCP.",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:land": "remotion render src/index.ts BrandIntroLandscape out/intro_land.mp4 --log=error",
+    "render:port": "remotion render src/index.ts BrandIntroPortrait out/intro_port.mp4 --log=error",
+    "still": "remotion still src/index.ts BrandIntroLandscape out/still.png --frame=95"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/google-fonts": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "typescript": "^5.4.0"
+  }
+}
